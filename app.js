@@ -88,7 +88,7 @@ window.handleLogin = async () => {
         const user = userCredential.user;
 
         // Check user's role from Firestore to confirm it matches the selected role
-        const userDocRef = doc(db, 'users' ,user.uid);
+        const userDocRef = doc(db, 'users', user.uid);
         const userDocSnap = await getDoc(userDocRef);
 
         if (userDocSnap.exists()) {
@@ -181,7 +181,7 @@ async function handleDashboardDisplay(user, role = null) {
 
 // Admin Dashboard
 async function setupAdminDashboard() {
-    const membersCollectionRef = doc(db, 'users' ,user.uid);
+    const membersCollectionRef = collection(db, 'members');
     const membersTableContainer = document.getElementById('members-table-container');
     const billMemberSelect = document.getElementById('bill-member-select');
     const notificationMemberSelect = document.getElementById('notification-member-select');
@@ -242,7 +242,7 @@ window.updateMember = (id) => {
 };
 
 window.deleteMember = async (id) => {
-    const membersCollectionRef = collection(db, 'users');
+    const membersCollectionRef = collection(db, 'members');
     try {
         await deleteDoc(doc(membersCollectionRef, id));
         showMessage(`Member deleted successfully.`, 'success');
@@ -266,7 +266,7 @@ document.getElementById('addMemberForm').addEventListener('submit', async (e) =>
         const uid = userCredential.user.uid;
 
         // Then, add the member details to the 'members' collection
-        const membersCollectionRef = collection(db, 'ers');
+        const membersCollectionRef = collection(db, 'members');
         await setDoc(doc(membersCollectionRef), {
             name: name,
             email: email,
@@ -342,7 +342,7 @@ function displayBill(billData) {
         <div class="bill-header">
             <h1 class="text-3xl font-bold">FitPro Gym</h1>
             <p class="text-gray-500">Model Town, Ludhiana, 141013</p>
-            <p class="text-gray-500">admin@gmail.com | +91 9576264996</p>
+            <p class="text-gray-500">admin@gmail.com | +91 9568358945</p>
         </div>
         <hr class="my-4"/>
         <div class="bill-details text-sm text-gray-700">
